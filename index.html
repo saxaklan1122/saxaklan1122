@@ -2442,7 +2442,7 @@ function afterRemote(ids){
 }
 
 /* ---------- Turso sync (through your Cloudflare Worker) ---------- */
-var API_URL="https://YOUR-WORKER.workers.dev";
+var API_URL="https://reachout-api.air-preview-proxy1122.workers.dev";
 var TK="sheetlocal:v1:token",authFns=[];
 async function api(path,body){
   var r=await fetch(API_URL+path,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+(localStorage.getItem(TK)||"")},body:JSON.stringify(body||{})});
