@@ -7287,10 +7287,68 @@ function start(){
   au.volume=0;var q=au.play();fade(level,900);
   if(q)q.catch(function(e){if(e&&e.name==="NotAllowedError"){clearInterval(timer);au.volume=level;toast("Press play to continue.",2500)}});
 }
+/* ---------- Server copy of the audio ----------
+   "sa-ver:<song>" holds the server version of the local copy, or "new:..." while an upload is still waiting. */
+var CHUNK=262144,MAX=60*CHUNK,queue={};
+function getVer(id){try{return localStorage.getItem("sa-ver:"+id)}catch(e){return null}}
+function setVer(id,v){try{if(v===null)localStorage.removeItem("sa-ver:"+id);else localStorage.setItem("sa-ver:"+id,v)}catch(e){}}
+function getLocal(id){return run("readonly",function(s){return s.get(id)})}
+function online(){return isSignedIn()&&navigator.onLine}
+function mayUpload(){return canAdd()||canEdit()}
+function b64(buf){var a=new Uint8Array(buf),t="",i;for(i=0;i<a.length;i+=32768)t+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(t)}
+function unb64(t){var x=atob(t),a=new Uint8Array(x.length),i;for(i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function upload(id,blob,mark){
+  if(blob.size>MAX){toast("This file is over 15 MB, so it stays on this device only.",5000);return}
+  var ver=Date.now(),total=Math.ceil(blob.size/CHUNK)||1,i;
+  for(i=0;i<total;i++){
+    toast("Uploading audio "+Math.round((i+1)/total*100)+"%",4000);
+    await api("/audio/put",{song:id,ver:ver,i:i,total:total,type:blob.type||"audio/mpeg",data:b64(await blob.slice(i*CHUNK,(i+1)*CHUNK).arrayBuffer())});
+  }
+  if(getVer(id)===mark)setVer(id,ver);
+  toast("Audio uploaded.",2500);
+}
+async function syncOne(id){
+  if(!online())return;
+  var mine=await getLocal(id),mark=getVer(id);
+  if(mine&&mark&&mark.indexOf("new")===0){if(mayUpload())await upload(id,mine,mark);return}
+  var info=await api("/audio/info",{song:id});
+  if(getVer(id)!==mark)return;
+  if(!info.ver){
+    if(!mine)return;
+    if(mark===null){if(mayUpload()){setVer(id,"new");await upload(id,mine,"new")}return}
+    await run("readwrite",function(s){return s.delete(id)});setVer(id,null);
+    if(shown===id&&original)set(null);
+    return;
+  }
+  if(mine&&mark===String(info.ver))return;
+  var parts=[],i;
+  for(i=0;i<info.chunks;i++){
+    if(shown===id)toast("Downloading audio "+Math.round((i+1)/info.chunks*100)+"%",4000);
+    parts.push(unb64((await api("/audio/get",{song:id,ver:info.ver,i:i})).data));
+  }
+  if(getVer(id)!==mark)return;
+  var blob=new Blob(parts,{type:info.type});
+  await run("readwrite",function(s){return s.put(blob,id)});setVer(id,info.ver);
+  if(shown===id&&original)set(blob);
+}
+/* One job at a time per song. */
+function sync(id){
+  return queue[id]=(queue[id]||Promise.resolve()).then(function(){return syncOne(id)}).catch(function(e){toast("Audio not synced: "+(e&&e.message||e),5000)});
+}
+/* Upload anything saved only on this device, including MP3s added before this update. */
+setTimeout(function(){
+  if(!online())return;
+  run("readonly",function(s){return s.getAllKeys()}).then(function(ids){
+    ids.reduce(function(p,id){return p.then(function(){return sync(id)})},Promise.resolve());
+  }).catch(fail);
+},4000);
 function load(){
   var id=shown;clearInterval(timer);set(null);au.volume=level;
   if(!id){carry=false;return}
-  run("readonly",function(s){return s.get(id)}).then(function(b){
+  getLocal(id).then(function(b){
+    if(b){sync(id);return b}
+    return sync(id).then(function(){return getLocal(id)});
+  }).then(function(b){
     if(shown!==id||fading)return;
     var go=carry;carry=false;if(!b)return;
     set(b);if(!go)return;
@@ -7318,7 +7376,7 @@ au.addEventListener("ended",function(){
   (function next(j){
     var s=list[j];
     if(!s){toast("End of the list",2000);return}
-    run("readonly",function(st){return st.count(s.id)}).then(function(n){
+    getLocal(s.id).then(function(b){return b?1:sync(s.id).then(function(){return run("readonly",function(st){return st.count(s.id)})})}).then(function(n){
       if(shown!==from)return;
       if(!n){next(j+1);return}
       autoId=cur=s.id;sel=null;perfPage=0;draw();window.scrollTo(0,0);tick();
@@ -7330,12 +7388,19 @@ try{auto=localStorage.getItem("sa-autoplay")!=="off"}catch(e){}
 showAuto();
 $("saAuto").onclick=function(){auto=!auto;showAuto();try{localStorage.setItem("sa-autoplay",auto?"on":"off")}catch(e){}};
 $("saAdd").onclick=function(){$("saFile").click()};
-$("saFile").onchange=function(){var f=this.files[0],id=shown;this.value="";if(!f||!id)return;run("readwrite",function(s){return s.put(f,id)}).then(function(){if(shown===id)set(f)}).catch(fail)};
+$("saFile").onchange=function(){var f=this.files[0],id=shown;this.value="";if(!f||!id)return;run("readwrite",function(s){return s.put(f,id)}).then(function(){
+  setVer(id,"new:"+Date.now());if(shown===id)set(f);
+  if(online()&&mayUpload())sync(id);else toast("Saved on this device only for now.",4000);
+}).catch(fail)};
 $("saRate").onchange=function(){au.playbackRate=+this.value};
 $("saLoop").onclick=function(){au.loop=!au.loop;this.textContent=au.loop?"Loop on":"Loop off";this.setAttribute("aria-pressed",au.loop)};
 var armed;
 $("saDel").onclick=function(){var b=this,id=shown;if(!armed){b.textContent="Tap again to remove";armed=setTimeout(function(){armed=0;b.textContent="Remove"},3000);return}
-  clearTimeout(armed);armed=0;b.textContent="Remove";run("readwrite",function(s){return s.delete(id)}).then(function(){if(shown===id)set(null)}).catch(fail)};
+  clearTimeout(armed);armed=0;b.textContent="Remove";var mark=getVer(id),shared=canEdit()||canDel();
+  if(shared&&!online()&&mark&&mark.indexOf("new")!==0){toast("Connect to the internet to remove this audio.",4000);return}
+  Promise.resolve(queue[id]).then(function(){return shared&&online()?api("/audio/delete",{song:id}):0}).then(function(){
+    return run("readwrite",function(s){return s.delete(id)});
+  }).then(function(){setVer(id,null);if(shown===id)set(null)}).catch(function(e){toast("Couldn't remove: "+(e&&e.message||e),4000)})};
 })();
 </script>
 </body>
