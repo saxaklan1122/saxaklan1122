@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>REACH-OUT</title>
+<title>JC’s Backing Track</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#E8EDF2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2C3947" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="REACH-OUT">
+<meta name="apple-mobile-web-app-title" content="JC’s Backing Track">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <script>try{var __t=localStorage.getItem("sheetlocal:v1:theme");if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}
 try{var __s=JSON.parse(localStorage.getItem("sheetlocal:v1:sb")||"{}");if(__s.rt!=="turso"||!__s.uid)document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script>
 <style>
-:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#6e6e73;--line:#e5e5ea;--line-strong:#d2d2d7;--fill:rgba(120,120,128,.14);--acc:#2f5d50;--accink:#fff;--bar:#fbfbfd;
+:root{--bg:#E8EDF2;--card:#fff;--ink:#2C3947;--mut:#547A95;--line:#d3dde5;--line-strong:#b5c5d1;--fill:rgba(84,122,149,.16);--acc:#547A95;--accink:#E8EDF2;--gold:#C2A56D;--bar:#f1f4f7;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#98989d;--line:#38383a;--line-strong:#48484a;--fill:rgba(120,120,128,.32);--acc:#6fb8a4;--accink:#102019;--bar:#2c2c2e;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#98989d;--line:#38383a;--line-strong:#48484a;--fill:rgba(120,120,128,.32);--acc:#6fb8a4;--accink:#102019;--bar:#2c2c2e;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2C3947;--card:#354657;--ink:#E8EDF2;--mut:#b8c9d6;--line:#526779;--line-strong:#6c8498;--fill:rgba(232,237,242,.13);--acc:#C2A56D;--accink:#2C3947;--gold:#C2A56D;--bar:#314252;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2C3947;--card:#354657;--ink:#E8EDF2;--mut:#b8c9d6;--line:#526779;--line-strong:#6c8498;--fill:rgba(232,237,242,.13);--acc:#C2A56D;--accink:#2C3947;--gold:#C2A56D;--bar:#314252;color-scheme:dark}
 /* ---------- Login gate ---------- */\n
 
 .ag-card{max-width:440px}
@@ -31,7 +31,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 .ag-mission i{display:block;width:3px;height:3px;border-radius:50%;background:var(--acc);opacity:.8}
 @media(prefers-reduced-motion:reduce){.ag-brand h1.ag-word{transition:none}}
 
-#authGate{display:none;position:fixed;inset:0;z-index:100000;background:#fff;color:#202124;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+#authGate{display:none;position:fixed;inset:0;z-index:100000;background:var(--bg);color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
 html.gated #authGate{display:flex}
 html.gated body>*:not(#authGate):not(script):not(style){display:none!important}
 .ag-card{width:100%;max-width:380px;margin:auto}
@@ -114,6 +114,10 @@ textarea{font-family:ui-monospace,Menlo,Consolas,monospace;min-height:210px;resi
 .line>.tsig.mid{border-left:2px solid var(--ink);padding:0 3px}
 .line>.tsig.mid+.bar{border-left:0}
 .song-meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;min-height:38px}.song-meta-row .song-tempo{margin:0;min-width:0}
+.song-meta-row{flex-wrap:nowrap}
+.instrument-transpose-select{flex:0 0 auto;max-width:158px;min-width:104px;height:36px;padding:0 27px 0 11px;border:1px solid var(--line-strong);border-radius:10px;background:var(--card);color:var(--ink);font:700 13px/1 system-ui,sans-serif;text-align:center}
+@media(max-width:420px){.song-meta-row{gap:6px}.song-meta-row .song-tempo{font-size:12px}.instrument-transpose-select{max-width:126px;min-width:94px;height:34px;padding-left:7px;font-size:12px}}
+
 .view-select-wrap{position:relative;margin-left:auto;flex:none;display:flex;align-items:center;color:var(--ink)}.view-select-wrap:after{content:"";position:absolute;right:17px;top:50%;width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}.view-select{-webkit-appearance:none;appearance:none;width:auto;min-width:128px;padding:7px 38px 7px 16px;border-radius:980px;background:var(--fill);border-color:transparent;font-size:14px;line-height:1.3;cursor:pointer}.view-select:disabled{opacity:.55;cursor:default}.view-select-wrap:has(:disabled):after{opacity:.55}
 .song-tempo{margin:-6px 0 8px;font-weight:650;color:var(--mut);font-size:15px}
 .song-tempo .tempo-note{font-size:1.15em;color:var(--ink)}.song-tempo .song-tempo-sep{margin:0 2px;opacity:.7}
@@ -198,9 +202,9 @@ textarea{font-family:ui-monospace,Menlo,Consolas,monospace;min-height:210px;resi
 .chart.dn .bar{font-size:15px;gap:4px}
 .chart.dn.big .bar{font-size:18px}
 .box input:not([type=checkbox]){margin:6px 0}
-:root{--rep:#d32f2f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rep:#ff6b6b}}
-:root[data-theme="dark"]{--rep:#ff6b6b}
+:root{--rep:var(--gold,#C2A56D)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rep:#C2A56D}}
+:root[data-theme="dark"]{--rep:#C2A56D}
 .bar.rs{border-left-color:var(--rep)}
 .bar.re{border-right-color:var(--rep)}
 .bar.rs::before,.bar.re::after{background:var(--rep);box-shadow:0 12px 0 var(--rep)}
@@ -1352,12 +1356,35 @@ html.perf-view .song-tempo,html.perf-view #sw_status{display:none!important}
 #acctOv .modal{max-height:92dvh}
 </style>
 <style id="sheet-only">#fabBlank,#fabUpload,#fabPaste,#openChordTool,.chart-editor-tabs,.view-select-wrap,.ts-guide,#bp,#sw_gl,#sw_gc,#lyr,#lyr2,#lyr3,#lyr4,#chd,label[for^="lyr"],label[for="chd"],.setting-field:has(#chordStyleStandard,#chordViewSimple,#chordVerOrig,#pl,#showLyricsOnly){display:none!important}</style>
+
+<style id="reachout-clean-view-controls">
+/* Remove the floating auto-scroll control from the interface. */
+#autoScrollFab{display:none!important}
+/* Keep Set timing available in normal song view, but hide it in eye/View mode. */
+html.perf-view #sa > button[aria-expanded]{display:none!important}
+</style>
+
+
+<style id="perf-mp3-minimal-style">
+/* Minimal MP3 transport in distraction-free View Mode */
+html.perf-view #sa{display:none!important}
+html.perf-view #saPlayer{display:none!important}
+#perfMp3{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:calc(8px + env(safe-area-inset-left,0px));z-index:51;display:none;align-items:center;gap:10px;width:min( min(430px, calc(100vw - 112px)), 430px);height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-sizing:border-box}
+html.perf-view #perfMp3{display:flex}
+#perfMp3[hidden]{display:none!important}
+#perfMp3Play{flex:0 0 28px;width:28px;height:28px;min-width:28px;min-height:28px;padding:0;margin:0;border:0;border-radius:50%;background:var(--acc-bg,var(--acc));color:var(--accink);display:flex;align-items:center;justify-content:center}
+#perfMp3Play svg{width:15px;height:15px;display:block}
+#perfMp3Progress{appearance:none;-webkit-appearance:none;flex:1;min-width:0;width:100%;height:4px;margin:0;border:0;border-radius:99px;background:linear-gradient(to right,var(--acc) 0%,var(--acc) 0%,var(--line-strong) 0%,var(--line-strong) 100%);cursor:pointer;touch-action:pan-y}
+#perfMp3Progress::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--acc);border:2px solid var(--card);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+#perfMp3Progress::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:var(--acc);border:2px solid var(--card);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+@media(max-width:420px){#perfMp3{width:calc(100vw - 104px);gap:8px;padding:0 9px}}
+</style>
 </head>
 <body>
-<div id="authGate" role="dialog" aria-label="Sign in to REACH-OUT"><div class="ag-card">
+<div id="authGate" role="dialog" aria-label="Sign in to JC’s Backing Track"><div class="ag-card">
 <div class="ag-brand ag-simple-brand">
-  <h1 class="ag-welcome"><span class="ag-welcome-kicker">WELCOME TO</span><span class="ag-welcome-name">REACH-OUT</span></h1>
-  <p class="ag-tagline">A Ministry with a Mission</p>
+  <h1 class="ag-welcome"><span class="ag-welcome-kicker">WELCOME TO</span><span class="ag-welcome-name">JC’s Backing Track</span></h1>
+  <p class="ag-tagline">Your Music. Ready to Play.</p>
 </div>
 <form class="ag-form" id="agForm" novalidate>
 <label for="agEm">Email<input id="agEm" type="email" inputmode="email" placeholder="you@example.com" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
@@ -1365,7 +1392,7 @@ html.perf-view .song-tempo,html.perf-view #sw_status{display:none!important}
 <p class="ag-msg" id="agMsg" role="alert" aria-live="polite"></p>
 <button type="submit" class="p" id="agBtn">Sign in</button>
 </form>
-<p class="ag-foot">Accounts are created by your church administrator.</p>
+<p class="ag-foot">Sign in to access your personal backing tracks.</p>
 </div></div>
 
 <div class="wrap" id="app"></div>
@@ -1887,7 +1914,7 @@ function pbLoadInst(inst,kind){
       var rs=[];Object.keys(e.b).forEach(function(k){try{var bf=e.b[k],d=bf.getChannelData(0),n=Math.min(d.length,Math.floor(bf.sampleRate*.5)),sum=0;for(var q=0;q<n;q++)sum+=d[q]*d[q];if(n)rs.push(Math.sqrt(sum/n))}catch(x){}});
       rs.sort(function(x,y){return x-y});e.rms=rs.length?Math.max(rs[Math.floor(rs.length/2)],.003):.05;e.k=kind;
       e.state="ready";
-    }catch(err){e.state="error";e.at=Date.now();console.warn("REACH-OUT: could not load MusyngKite "+inst,err)}
+    }catch(err){e.state="error";e.at=Date.now();console.warn("JC’s Backing Track: could not load MusyngKite "+inst,err)}
   })();
   return e.p;
 }
@@ -2188,7 +2215,7 @@ function tsLine(ids,cells,marks,colOf,widthCss){
 function wrapTs(lineHTML,label){return label?'<div class="tsrow">'+tsigHTML(label)+lineHTML+'</div>':lineHTML}
 /* Key signature text for the song header, e.g. "G major (1\u266F)", "D minor (1\u266D)", "C major". Follows the key the reader is currently viewing (transposed key included). */
 function keySigText(k){var p=parseKey(k),i=idx(p.r);if(i<0)return"";var hasFl=p.r.length>1&&p.r.charAt(1)==="b",hasSh=p.r.length>1&&p.r.charAt(1)==="#",pc=(i+(p.m?3:0))%12,f=(pc*7)%12,v=hasFl?f-12:f;if(!hasFl&&!hasSh&&v>6)v-=12;if(v>7)v-=12;if(v<-7)v+=12;var root=p.r.replace("#","\u266F").replace(/^([A-G])b$/,"$1\u266D");return root+(p.m?" minor":" major")+(v?" ("+Math.abs(v)+(v>0?"\u266F":"\u266D")+")":"")}
-function tempoHTML(s){var t=String((s&&s.tempo)||"").trim(),pk=getDisplayPrefs(s).key,k=(pk||(s&&s.key)||"").trim(),ks=k?keySigText(k):"";if(!t&&!ks)return"";var num=/^\d{1,3}(\.\d+)?$/.test(t),tp=t?(num?'<span class="tempo-note">\u2669</span> = '+esc(t)+' BPM':esc(t)):"";return'<div class="song-tempo">'+(ks?'<span class="song-keysig">Key: '+esc(ks)+'</span>':'')+(ks&&tp?'<span class="song-tempo-sep" aria-hidden="true"> \u00B7 </span>':'')+tp+'</div>'}
+function tempoHTML(s){var t=String((s&&s.tempo)||"").trim(),pk=getDisplayPrefs(s).key,k=(pk||(s&&s.key)||"").trim();if(s&&s.score&&scoreViewOn(s))k=instrumentKey(s);var ks=k?keySigText(k):"";if(!t&&!ks)return"";var num=/^\d{1,3}(\.\d+)?$/.test(t),tp=t?(num?'<span class="tempo-note">\u2669</span> = '+esc(t)+' BPM':esc(t)):"";return'<div class="song-tempo">'+(ks?'<span class="song-keysig">Key: '+esc(ks)+'</span>':'')+(ks&&tp?'<span class="song-tempo-sep" aria-hidden="true"> \u00B7 </span>':'')+tp+'</div>'}
 function endTxt(s,edit){s=String(s||"");return edit?s:s.replace(/\s*\(\s*\d*\s*\)\s*$/,"")}
 function chartHTMLStandard(txt,big,edit,n,ts){n=n||4;
   var out=[],tm=tsTracker(ts);
@@ -2248,6 +2275,13 @@ function setBarsPerLine(s,v){
   else{getDisplayPrefs(s).pl=v;saveDisplayPrefs()}
 }
 function displayKey(s){var p=getDisplayPrefs(s);return p.key||s.key||"C"}
+/* Instrument transposition changes notation only; backing-track audio remains at concert pitch. */
+var SCORE_INSTRUMENTS=[["standard","Standard",0],["alto-sax","Alto Saxophone",9],["tenor-sax","Tenor Saxophone",14],["baritone-sax","Baritone Saxophone",21],["clarinet","B♭ Clarinet",2],["trumpet","B♭ Trumpet",2],["french-horn","F French Horn",7],["flute","Flute",0],["oboe","Oboe",0],["trombone","Trombone",0],["tuba","Tuba",0]];
+function scoreInstrument(s){var id=getDisplayPrefs(s).scoreInstrument||"standard";return SCORE_INSTRUMENTS.find(function(x){return x[0]===id})||SCORE_INSTRUMENTS[0]}
+function instrumentTranspose(s){return scoreInstrument(s)[2]||0}
+function instrumentKey(s){var p=parseKey(displayKey(s)),n=idx(p.r);return N[((n+instrumentTranspose(s))%12+12)%12]+(p.m?"m":"")}
+function scoreInstrumentControl(s){return '<select id="scoreInstrumentSelect" class="instrument-transpose-select" aria-label="Notation instrument" title="Change written instrument"><option value="standard"'+(scoreInstrument(s)[0]==="standard"?' selected':'')+'>Standard</option>'+SCORE_INSTRUMENTS.slice(1).map(function(x){return '<option value="'+x[0]+'"'+(scoreInstrument(s)[0]===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select>'}
+
 function displayTranspose(s){var a=parseKey(s.key||"C"),b=parseKey(displayKey(s));return idx(b.r)-idx(a.r)}
 /* ---------- Simple chord view: display-only simplification of the chart ---------- */
 function simpleChord(t){
@@ -2425,6 +2459,7 @@ function sig(s){
   if(s.o!=null)a.push("o"+s.o);
   if(s.ts)a.push("t"+s.ts);
   if(s.tempo)a.push("tp"+s.tempo);
+  if(s.audioSync&&s.audioSync.length)a.push("as"+JSON.stringify(s.audioSync));
   if(s.score)a.push("sc"+(function(o){var t=JSON.stringify(o),h=5381,i;for(i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return(h>>>0).toString(36)+t.length})(s.score));
   return JSON.stringify(a);
 }
@@ -2657,8 +2692,6 @@ function startLive(){
     if(first&&isAdmin()&&(isGroup||full)){
       var rmap={};snap.docs.forEach(function(x){rmap[x.id]=(x.data()||{}).u||0});
       var pend=songs.filter(function(l){return pushable(l)&&!!l.g===isGroup&&(!(l.id in rmap)||(l.u||0)>(rmap[l.id]||0))});
-      /* every church always has its own Sunday group */
-      if(isGroup&&canGroups()&&SB.ch&&!sundayKeeper()&&!pend.some(isSundayG)){var sd={id:"sunday-"+SB.ch,g:1,title:"Sunday",members:[],u:Date.now()};songs.push(sd);pend.push(sd)}
       if(pend.length)pushSongs(pend).then(function(){pend.forEach(function(l){sent[l.id]=sig(l)});store();if(isGroup)redrawSafe()}).catch(function(e){status(syncErr(e))});
     }
     status(syncedStamp());
@@ -2681,7 +2714,7 @@ async function sbSign(mode){
   var cred=await TAUTH.signInWithEmailAndPassword(em,pw),user=cred.user;
   SB={uid:user.uid,email:user.email||em,rt:"turso"};
   var ok=await refreshProfile(user);
-  if(!ok){try{await TAUTH.signOut()}catch(x){}SB={};sbSave();status("This account isn't approved for REACH-OUT, or it was disabled. Ask your administrator.");draw();return}
+  if(!ok){try{await TAUTH.signOut()}catch(x){}SB={};sbSave();status("This account isn't approved for JC’s Backing Track, or it was disabled. Ask your administrator.");draw();return}
   sbSave();syncMsg=roleLabel();draw();startLive();
  }catch(e){status(/wrong-password|invalid-credential|user-not-found/i.test(e.code||"")?"Wrong email or password.":"Sign-in failed: "+String(e.message||e).slice(0,160))}
 }
@@ -2701,7 +2734,7 @@ async function gateSignIn(ev){
   var cred=await TAUTH.signInWithEmailAndPassword(e1,p1),user=cred.user;
   SB={uid:user.uid,email:user.email||e1,rt:"turso"};
   var ok=await refreshProfile(user);
-  if(!ok){try{await TAUTH.signOut()}catch(x){}SB={};sbSave();gateSay("This account isn't approved for REACH-OUT, or it was disabled. Ask your administrator.");return}
+  if(!ok){try{await TAUTH.signOut()}catch(x){}SB={};sbSave();gateSay("This account isn't approved for JC’s Backing Track, or it was disabled. Ask your administrator.");return}
   sbSave();syncMsg=roleLabel();pw.value="";gateSay("");draw();startLive();
  }catch(e){
   var c=String(e&&e.code||"");
@@ -2838,7 +2871,7 @@ async function amClick(e){
   }
   if(act==="del"){
     var du=AM.users.find(function(x){return x.uid===id});if(!du)return;
-    if(!window.confirm("Remove "+(du.name||du.email)+"? They will no longer be able to open REACH-OUT."))return;
+    if(!window.confirm("Remove "+(du.name||du.email)+"? They will no longer be able to open JC’s Backing Track."))return;
     await TDB.collection("users").doc(id).delete();AM.edit=null;await amLoad();amRender();amMsg("Access removed.");return;
   }
   }catch(er){amMsg(amErr(er))}
@@ -3054,16 +3087,10 @@ function bindAccordion(){
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&cloudOpen){cloudOpen=false;draw()}else if(e.key==="Escape"&&sidebarOpen){sidebarOpen=false;draw()}else if(e.key==="Escape"&&toolsPage&&scaleToolOpen){exitToolsToSongs()}else if(e.key==="Escape"&&toolsPage&&tunerOpen){exitToolsToSongs()}else if(e.key==="Escape"&&toolsPage&&metronomeOpen){exitToolsToSongs()}else if(e.key==="Escape"&&toolsPage&&chordToolStage!=="home"){if(chordToolStage==="guitar"||chordToolStage==="piano"||chordToolStage==="bass"){chordToolStage="choose";draw()}else{exitToolsToSongs()}}});
 function loginBox(){
   if(isSignedIn()){
-    var who=esc(SB.email||'')+'. '+(isSuper()?"Super admin access.":isAdmin()?"Editor access ("+permText()+").":"View and practice access.");
-    var chl=(SB.chName||SB.ch)?'<p class="mut">Church: <b>'+esc(SB.chName||SB.ch)+'</b></p>':'<p class="mut">No church assigned yet.</p>';
-    var sup="";
-    if(isSuper()){
-      chl="";
-      sup='<label class="mut" for="chSwitch">Working church</label><select id="chSwitch">'+(CHURCHES.length?CHURCHES:[{id:SB.ch,name:SB.chName||SB.ch||"(none)"}]).map(function(c){return '<option value="'+esc(c.id)+'"'+(c.id===SB.ch?' selected':'')+'>'+esc(c.name)+'</option>'}).join("")+'</select><div class="row"><button id="amOpen" class="p">Manage accounts &amp; churches</button></div>';
-    }
-    return accBox("login","Account login",'<p class="mut">Signed in as '+who+'</p>'+chl+sup+'<p class="mut" id="dst">'+esc(syncMsg)+'</p><div class="row"><button id="dsync" class="p">Sync Now</button><button id="dout" class="d">Log out</button></div>');
+    var who=esc(SB.email||'')+'. '+(isSuper()?"Owner access.":isAdmin()?"Editor access ("+permText()+").":"View and practice access.");
+    return accBox("login","Account login",'<p class="mut">Signed in as '+who+'</p><p class="mut" id="dst">'+esc(syncMsg)+'</p><div class="row"><button id="dsync" class="p">Sync Now</button><button id="dout" class="d">Log out</button></div>');
   }
-  return accBox("login","Account login",'<input id="sbem" type="email" placeholder="Email address" autocomplete="username" value="'+esc(SB.email||'')+'"><input id="sbpw" type="password" placeholder="Password" autocomplete="current-password"><div class="row"><button id="sin" class="p">Sign in</button></div><p class="mut">Not signed in. Accounts are created by your church administrator.</p><p class="mut" id="loginmsg"></p>');
+  return accBox("login","Account login",'<input id="sbem" type="email" placeholder="Email address" autocomplete="username" value="'+esc(SB.email||'')+'"><input id="sbpw" type="password" placeholder="Password" autocomplete="current-password"><div class="row"><button id="sin" class="p">Sign in</button></div><p class="mut">Sign in to access your personal backing tracks.</p><p class="mut" id="loginmsg"></p>');
 }
 function backupBox(){
   return accBox("backup","Backup to file",'<p class="mut">Export your songs as a file and keep it anywhere. Import merges by song, so newer edits replace older copies.</p><div class="row"><button id="exp" class="p">Export to file</button><button id="imp">Import file</button></div><input type="file" id="file" accept=".json,application/json" class="hide"><textarea id="paste" class="hide" style="min-height:90px" placeholder="Or paste exported text here"></textarea><div class="row hide" id="pasterow"><button id="doPaste">Import pasted text</button></div><p class="mut" id="msg">'+esc(msg)+'</p>');
@@ -3074,20 +3101,20 @@ var deferredInstall=null;
 function isStandalone(){try{return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true}catch(e){return false}}
 function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
 function installHelp(){
-  if(isStandalone())return "REACH-OUT is already installed on this device.";
-  if(deferredInstall)return "Tap Install to add REACH-OUT to your home screen.";
+  if(isStandalone())return "JC’s Backing Track is already installed on this device.";
+  if(deferredInstall)return "Tap Install to add JC’s Backing Track to your home screen.";
   if(isIOS())return "On iPhone/iPad: open this page in Safari, tap the Share button, then choose Add to Home Screen.";
   return "If nothing pops up: open your browser menu (⋮) and choose Install app or Add to Home screen. Use Chrome and make sure the page is fully loaded first.";
 }
 function installBox(){
-  return accBox("install","Install app",'<p class="mut">Add REACH-OUT to your phone like a normal app, with its own icon and full-screen view.</p><div class="row"><button id="installApp" class="p"'+(isStandalone()?' disabled':'')+'>'+(isStandalone()?'Installed':'Install app')+'</button></div><p class="mut" id="installMsg">'+esc(installHelp())+'</p>');
+  return accBox("install","Install app",'<p class="mut">Add JC’s Backing Track to your phone like a normal app, with its own icon and full-screen view.</p><div class="row"><button id="installApp" class="p"'+(isStandalone()?' disabled':'')+'>'+(isStandalone()?'Installed':'Install app')+'</button></div><p class="mut" id="installMsg">'+esc(installHelp())+'</p>');
 }
 function updateInstallUI(){
   var m=document.getElementById("installMsg");if(m)m.textContent=installHelp();
   var b=document.getElementById("installApp");if(b&&isStandalone()){b.disabled=true;b.textContent="Installed"}
 }
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;updateInstallUI()});
-window.addEventListener("appinstalled",function(){deferredInstall=null;var m=document.getElementById("installMsg");if(m)m.textContent="Installed! Look for REACH-OUT on your home screen.";var b=document.getElementById("installApp");if(b){b.disabled=true;b.textContent="Installed"}});
+window.addEventListener("appinstalled",function(){deferredInstall=null;var m=document.getElementById("installMsg");if(m)m.textContent="Installed! Look for JC’s Backing Track on your home screen.";var b=document.getElementById("installApp");if(b){b.disabled=true;b.textContent="Installed"}});
 function bindInstall(){
   var b=document.getElementById("installApp");if(!b)return;
   b.onclick=async function(){
@@ -3226,18 +3253,16 @@ function realSongs(){return songs.filter(function(s){return !s.g&&!s.del})}
 function isSundayG(x){return String((x&&x.title)||"").trim().toLowerCase()==="sunday"}
 function sundayKeeper(){var keep=null;songs.forEach(function(x){if(x.g&&!x.del&&!x.localGroup&&isSundayG(x)&&(!keep||(x.members||[]).length>(keep.members||[]).length))keep=x});return keep}
 function groups(){
-  // Shared groups: Sunday (always live) plus any group the admin has published ("live").
-  // Personal groups are device-local drafts. The admin sees a published group via its local draft, not twice.
-  var keep=sundayKeeper(),list=keep?[keep]:[],haveSunday=!!keep,linked={};
+  // Sunday is intentionally excluded; all other shared and personal groups remain available.
+  var list=[],linked={};
   personalGroups.forEach(function(p){if(p.liveId)linked[p.liveId]=1});
   songs.forEach(function(x){if(x.g&&x.live&&!x.del&&!x.localGroup&&!isSundayG(x)){if(canGroups()&&linked[x.id])return;list.push(x)}});
   personalGroups.forEach(function(p){
-    if(!p.g||p.del)return;
+    if(!p.g||p.del||isSundayG(p))return;
     if(p.ch&&SB.ch&&p.ch!==SB.ch)return;
-    if(isSundayG(p)){if(haveSunday)return;haveSunday=true}
     list.push(p)});
   function pos(x){var i=groupOrder.indexOf(x.id);return i<0?1e9:i}
-  return list.sort(function(a,b){if(isSundayG(a))return -1;if(isSundayG(b))return 1;var pa=pos(a),pb=pos(b);if(pa!==pb)return pa-pb;return (a.title||"").localeCompare(b.title||"")});
+  return list.sort(function(a,b){var pa=pos(a),pb=pos(b);if(pa!==pb)return pa-pb;return (a.title||"").localeCompare(b.title||"")});
 }
 // One-time/idempotent cleanup: merge duplicate Sunday groups into one and remove the extras.
 function cleanDupSunday(){
@@ -3285,7 +3310,7 @@ function groupsMgrListHTML(){
   }).join("");
 }
 function groupsMgrHTML(){
-  return '<div class="ov" id="groupsMgr"><section class="gm-modal" role="dialog" aria-modal="true" aria-labelledby="gmTitle"><div class="gm-head"><h2 id="gmTitle">Groups</h2><button type="button" class="group-picker-close" id="gmClose" aria-label="Close">\u00D7</button></div><p class="mut gm-help">The first '+MAX_BAR_GROUPS+' groups show under the search bar. Use the arrows to reorder. Sunday always stays first.</p><div id="gmList" class="gm-list">'+groupsMgrListHTML()+'</div><div class="gm-add"><input id="gmNew" placeholder="New group name" maxlength="60" aria-label="New group name"><button type="button" class="p" id="gmAdd">Add</button></div></section></div>';
+  return '<div class="ov" id="groupsMgr"><section class="gm-modal" role="dialog" aria-modal="true" aria-labelledby="gmTitle"><div class="gm-head"><h2 id="gmTitle">Groups</h2><button type="button" class="group-picker-close" id="gmClose" aria-label="Close">\u00D7</button></div><p class="mut gm-help">The first '+MAX_BAR_GROUPS+' groups show under the search bar. Use the arrows to reorder. Sunday is hidden; other groups can be reordered.</p><div id="gmList" class="gm-list">'+groupsMgrListHTML()+'</div><div class="gm-add"><input id="gmNew" placeholder="New group name" maxlength="60" aria-label="New group name"><button type="button" class="p" id="gmAdd">Add</button></div></section></div>';
 }
 function refreshGroupUI(){
   renderChips();
@@ -4072,7 +4097,7 @@ function musicSheetBox(){
   var out='';
   if(sheetProcessed){
     out+='<div class="import-field"><label for="sheetchart">Generated chart — review before creating</label><textarea id="sheetchart" class="paste-editor" spellcheck="false" placeholder="Review or edit the extracted chart here">'+esc(sheetDraft)+'</textarea></div>';
-    out+='<div class="import-actions"><button class="p" id="sheetcreate">Create draft in REACH-OUT</button></div>';
+    out+='<div class="import-actions"><button class="p" id="sheetcreate">Create draft in JC’s Backing Track</button></div>';
     if(sheetRaw)out+='<details><summary>Review raw OCR text</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto">'+esc(sheetRaw)+'</pre></details>';
   }
   var busy=sheetBusy;
@@ -5091,7 +5116,7 @@ function drawMain(){
   if(view!=="list"){cloudOpen=false;sidebarOpen=false}
   document.body.style.overflow=(cloudOpen||addOpen||sidebarOpen||groupSongPickerOpen||groupsMgrOpen||gedit)?"hidden":"";
   if(view==="list"&&toolsPage){
-    var h='<div class="top"><button type="button" id="toolsExit" aria-label="Back to songs" title="Back to songs">←</button><div class="brand-stack"><h1>REACH-OUT</h1><div class="active-group-title" id="activeGroupTitle">Tools</div></div>'+appMenuBtn()+'</div>';
+    var h='<div class="top"><button type="button" id="toolsExit" aria-label="Back to songs" title="Back to songs">←</button><div class="brand-stack"><h1>JC’s Backing Track</h1><div class="active-group-title" id="activeGroupTitle">Tools</div></div>'+appMenuBtn()+'</div>';
     h+=tunerHomeHTML();
     if(cloudOpen)h+=modalHTML();
     h+=sidebarHTML();
@@ -5100,7 +5125,7 @@ function drawMain(){
     return;
   }
   if(view==="list"){
-    var h='<div class="top"><div class="brand-stack"><h1>REACH-OUT</h1></div>'+((canEditGroup(grp?gById(grp):null)&&!gedit&&!managing)?'<button type="button" id="editGroupTop" class="edit-group-top" aria-label="Manage group">Manage</button>':'')+appMenuBtn()+'</div>';
+    var h='<div class="top"><div class="brand-stack"><h1>JC’s Backing Track</h1></div>'+((canEditGroup(grp?gById(grp):null)&&!gedit&&!managing)?'<button type="button" id="editGroupTop" class="edit-group-top" aria-label="Manage group">Manage</button>':'')+appMenuBtn()+'</div>';
     h+='<div class="mut" id="sync" style="margin:-4px 0 10px">'+esc(syncMsg)+'</div>';
     h+='<div class="sticky-tools">'+tagQRowHTML(qry)+groupBarHTML()+tagBarHTML()+'</div>';
     h+=allSortBarHTML()+gboxHTML()+groupNotesHTML()+'<div id="sl">'+listHTML()+'</div>';
@@ -5169,10 +5194,10 @@ function drawMain(){
     var vOpts=[];if(songHasStandard(s))vOpts.push(["standard","Lyrics"]);if(songHasChord(s))vOpts.push(["chord","Chords"]);if(s.score)vOpts.push(["score","Score"]);
     var vCur=scoreViewOn(s)?"score":(standardMode?"standard":"chord");
     var vSel=vOpts.length<2?'':'<div class="view-select-wrap"><select id="viewSelect" class="view-select" aria-label="View">'+vOpts.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===vCur?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>';
-    h=h.slice(0,tempoAt)+((tempoBlock||vSel)?'<div class="song-meta-row">'+(tempoBlock||'<div></div>')+vSel+'</div>':'')+h.slice(tempoAt+tempoBlock.length);
-    if(vCur==="score"){var tabLayout=getDisplayPrefs(s).scoreLayout||"score";h+='<div class="setting-field" style="grid-column:1/-1"><label>Score layout</label><div class="chord-style-switch" id="scoreLayoutSwitch" role="group" aria-label="Score and tablature layout"><button type="button" data-score-layout="score" class="'+(tabLayout==="score"?'active':'')+'" aria-pressed="'+(tabLayout==="score"?'true':'false')+'">Score only</button><button type="button" data-score-layout="tabs" class="'+(tabLayout==="tabs"?'active':'')+'" aria-pressed="'+(tabLayout==="tabs"?'true':'false')+'">Tabs only</button><button type="button" data-score-layout="both" class="'+(tabLayout==="both"?'active':'')+'" aria-pressed="'+(tabLayout==="both"?'true':'false')+'">Score + Tabs</button></div><p class="setting-help">Guitar tablature uses standard tuning and favors positions within frets 1–5.</p></div>';if(tabLayout==="tabs"){var oct=getDisplayPrefs(s).scoreTabOctave||"0";h+='<div class="setting-field" style="grid-column:1/-1"><label id="scoreTabOctaveLbl">Tab octave</label><div class="chord-style-switch" id="scoreTabOctave" role="group" aria-labelledby="scoreTabOctaveLbl"><button type="button" data-tab-octave="-12" class="'+(oct==="-12"?'active':'')+'" aria-pressed="'+(oct==="-12"?'true':'false')+'">Lower</button><button type="button" data-tab-octave="0" class="'+(oct==="0"?'active':'')+'" aria-pressed="'+(oct==="0"?'true':'false')+'">Standard</button><button type="button" data-tab-octave="12" class="'+(oct==="12"?'active':'')+'" aria-pressed="'+(oct==="12"?'true':'false')+'">Higher</button></div><p class="setting-help">Shifts tablature notes by one octave without changing the written score. Choose the position that keeps notes closer to frets 1–5.</p></div>';}var ssz=Math.round((getDisplayPrefs(s).scoreSize||defScoreSize())*100);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreSize">Note size <span id="scoreSizeVal" style="font-weight:500;color:var(--mut)">'+ssz+'%</span></label><input type="range" id="scoreSize" min="60" max="180" step="5" value="'+ssz+'" style="width:100%;min-height:32px"></div>';var ssp=Math.round((getDisplayPrefs(s).scoreSpacing||1)*100);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreSpacing">Note spacing <span id="scoreSpacingVal" style="font-weight:500;color:var(--mut)">'+ssp+'%</span></label><input type="range" id="scoreSpacing" min="60" max="200" step="5" value="'+ssp+'" style="width:100%;min-height:32px"></div>';var srg=Math.round((getDisplayPrefs(s).scoreRowGap||1)*100);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreRowGap">Row spacing <span id="scoreRowGapVal" style="font-weight:500;color:var(--mut)">'+srg+'%</span></label><input type="range" id="scoreRowGap" min="50" max="200" step="5" value="'+srg+'" style="width:100%;min-height:32px"><p class="setting-help">Space between each row of measures. Increase it if lyrics crowd the next row. Tabs-only view can be compacted down to 50%; Score + Tabs keeps a safe minimum to prevent collisions.</p></div>';h+='<div class="setting-field sz-acc'+(window.__szOpen?' open':'')+'" id="scoreSizingAcc" style="grid-column:1/-1"><button type="button" class="sz-head" aria-expanded="'+(window.__szOpen?'true':'false')+'"><b>Additional sizing</b><span class="sz-chev" aria-hidden="true"></span></button><div class="sz-body"><div class="sz-inner"><div class="sz-fields">';var pdp=getDisplayPrefs(s).scorePaper||"a4",PPL=[["a3","A3 (297 \u00D7 420 mm)"],["a4","A4 (210 \u00D7 297 mm)"],["a5","A5 (148 \u00D7 210 mm)"],["b4","B4 (250 \u00D7 353 mm)"],["b5","B5 (176 \u00D7 250 mm)"],["letter","Letter (8.5 \u00D7 11 in)"],["legal","Legal (8.5 \u00D7 14 in)"],["tabloid","Tabloid (11 \u00D7 17 in)"],["executive","Executive (7.25 \u00D7 10.5 in)"],["max","Max height (fit device screen)"],["custom","Custom size"]];h+='<div class="setting-field" style="grid-column:1/-1"><label for="scorePaper">Page size</label><select id="scorePaper">'+PPL.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===pdp?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div><div id="scoreCustomPaperFields" class="setting-field" style="grid-column:1/-1;display:'+(pdp==='custom'?'grid':'none')+';grid-template-columns:1fr 1fr;gap:12px"><div><label for="scorePaperWidth">Custom width (mm)</label><input type="number" id="scorePaperWidth" min="50" max="1000" step="1" value="'+(getDisplayPrefs(s).scorePaperWidth||210)+'" style="width:100%"></div><div><label for="scorePaperHeight">Custom height (mm)</label><input type="number" id="scorePaperHeight" min="50" max="1000" step="1" value="'+(getDisplayPrefs(s).scorePaperHeight||297)+'" style="width:100%"></div><p class="setting-help" style="grid-column:1/-1">Enter the page width and height in millimeters. The custom dimensions are saved with this song.</p></div>';var slb=Math.round(getDisplayPrefs(s).scoreLabelY||0);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreLabelY">Label height <span id="scoreLabelYVal" style="font-weight:500;color:var(--mut)">'+(slb>0?'+':'')+slb+'</span></label><input type="range" id="scoreLabelY" min="-15" max="80" step="1" value="'+slb+'" style="width:100%;min-height:32px"><p class="setting-help">Moves section labels such as Chorus up or down.</p></div>';var sly=Math.round(getDisplayPrefs(s).scoreLyricY||0);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreLyricY">Lyrics height <span id="scoreLyricYVal" style="font-weight:500;color:var(--mut)">'+(sly>0?'+':'')+sly+'</span></label><input type="range" id="scoreLyricY" min="-20" max="60" step="1" value="'+sly+'" style="width:100%;min-height:32px"><p class="setting-help">Moves the lyrics up or down under the notes.</p></div>';if(tabLayout==="both"){var stg=Math.round(getDisplayPrefs(s).scoreTabGap||0);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreTabGap">Staff \u2194 Tab spacing <span id="scoreTabGapVal" style="font-weight:500;color:var(--mut)">'+(stg>0?'+':'')+stg+'</span></label><input type="range" id="scoreTabGap" min="-80" max="80" step="1" value="'+stg+'" style="width:100%;min-height:32px"><p class="setting-help">Distance between the notation staff and the tab staff they are joined to, like a grand staff. Rows grow or shrink to match.</p></div>';}if(tabLayout!=="score"){var stz=Math.round((getDisplayPrefs(s).scoreTabSize||1)*100);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreTabSize">Tab number size <span id="scoreTabSizeVal" style="font-weight:500;color:var(--mut)">'+stz+'%</span></label><input type="range" id="scoreTabSize" min="60" max="200" step="5" value="'+stz+'" style="width:100%;min-height:32px"></div>';}h+='</div></div></div></div>';h+='<div class="setting-field sz-switchrow" style="grid-column:1/-1"><div class="sz-switch-label"><label id="scoreNamesLbl">Show note names</label><p class="setting-help">Writes the note letter (C, D, E\u2026) inside each notehead.</p></div><button type="button" id="scoreNamesSwitch" class="sz-switch'+(getDisplayPrefs(s).noteNames?' on':'')+'" role="switch" aria-labelledby="scoreNamesLbl" aria-checked="'+(getDisplayPrefs(s).noteNames?'true':'false')+'"><span class="sz-track"><span></span></span></button></div>';}
+    h=h.slice(0,tempoAt)+((tempoBlock||vSel)?'<div class="song-meta-row">'+(tempoBlock||'<div></div>')+vSel+(s.score&&vCur==="score"&&mode==="view"?scoreInstrumentControl(s):"")+'</div>':'')+h.slice(tempoAt+tempoBlock.length);
+    if(vCur==="score"){var tabLayout=getDisplayPrefs(s).scoreLayout||"score";h+='<div class="setting-field" style="grid-column:1/-1"><label>Score layout</label><div class="chord-style-switch" id="scoreLayoutSwitch" role="group" aria-label="Score and tablature layout"><button type="button" data-score-layout="score" class="'+(tabLayout==="score"?'active':'')+'" aria-pressed="'+(tabLayout==="score"?'true':'false')+'">Score only</button><button type="button" data-score-layout="tabs" class="'+(tabLayout==="tabs"?'active':'')+'" aria-pressed="'+(tabLayout==="tabs"?'true':'false')+'">Tabs only</button><button type="button" data-score-layout="both" class="'+(tabLayout==="both"?'active':'')+'" aria-pressed="'+(tabLayout==="both"?'true':'false')+'">Score + Tabs</button></div><p class="setting-help">Guitar tablature uses standard tuning and favors positions within frets 1–5.</p></div>';if(tabLayout==="tabs"){var oct=getDisplayPrefs(s).scoreTabOctave||"0";h+='<div class="setting-field" style="grid-column:1/-1"><label id="scoreTabOctaveLbl">Tab octave</label><div class="chord-style-switch" id="scoreTabOctave" role="group" aria-labelledby="scoreTabOctaveLbl"><button type="button" data-tab-octave="-12" class="'+(oct==="-12"?'active':'')+'" aria-pressed="'+(oct==="-12"?'true':'false')+'">Lower</button><button type="button" data-tab-octave="0" class="'+(oct==="0"?'active':'')+'" aria-pressed="'+(oct==="0"?'true':'false')+'">Standard</button><button type="button" data-tab-octave="12" class="'+(oct==="12"?'active':'')+'" aria-pressed="'+(oct==="12"?'true':'false')+'">Higher</button></div><p class="setting-help">Shifts tablature notes by one octave without changing the written score. Choose the position that keeps notes closer to frets 1–5.</p></div>';}var ssz=Math.round((getDisplayPrefs(s).scoreSize||defScoreSize())*100);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreSize">Note size <span id="scoreSizeVal" style="font-weight:500;color:var(--mut)">'+ssz+'%</span></label><input type="range" id="scoreSize" min="60" max="180" step="5" value="'+ssz+'" style="width:100%;min-height:32px"></div>';var ssp=Math.round((getDisplayPrefs(s).scoreSpacing||1)*100);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreSpacing">Note spacing <span id="scoreSpacingVal" style="font-weight:500;color:var(--mut)">'+ssp+'%</span></label><input type="range" id="scoreSpacing" min="60" max="200" step="5" value="'+ssp+'" style="width:100%;min-height:32px"></div>';var srg=Math.round((getDisplayPrefs(s).scoreRowGap||1)*100);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreRowGap">Row spacing <span id="scoreRowGapVal" style="font-weight:500;color:var(--mut)">'+srg+'%</span></label><input type="range" id="scoreRowGap" min="50" max="200" step="5" value="'+srg+'" style="width:100%;min-height:32px"><p class="setting-help">Space between each row of measures. Increase it if lyrics crowd the next row. Tabs-only view can be compacted down to 50%; Score + Tabs keeps a safe minimum to prevent collisions.</p></div>';h+='<div class="setting-field sz-acc'+(window.__szOpen?' open':'')+'" id="scoreSizingAcc" style="grid-column:1/-1"><button type="button" class="sz-head" aria-expanded="'+(window.__szOpen?'true':'false')+'"><b>Additional sizing</b><span class="sz-chev" aria-hidden="true"></span></button><div class="sz-body"><div class="sz-inner"><div class="sz-fields">';var pdp=getDisplayPrefs(s).scorePaper||"a4",PPL=[["a3","A3 (297 \u00D7 420 mm)"],["a4","A4 (210 \u00D7 297 mm)"],["a5","A5 (148 \u00D7 210 mm)"],["b4","B4 (250 \u00D7 353 mm)"],["b5","B5 (176 \u00D7 250 mm)"],["letter","Letter (8.5 \u00D7 11 in)"],["legal","Legal (8.5 \u00D7 14 in)"],["tabloid","Tabloid (11 \u00D7 17 in)"],["executive","Executive (7.25 \u00D7 10.5 in)"],["max","Max height (fit device screen)"],["custom","Custom size"]];h+='<div class="setting-field" style="grid-column:1/-1"><label for="scorePaper">Page size</label><select id="scorePaper">'+PPL.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===pdp?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div><div id="scoreCustomPaperFields" class="setting-field" style="grid-column:1/-1;display:'+(pdp==='custom'?'grid':'none')+';grid-template-columns:1fr 1fr;gap:12px"><div><label for="scorePaperWidth">Custom width (mm)</label><input type="number" id="scorePaperWidth" min="50" max="1000" step="1" value="'+(getDisplayPrefs(s).scorePaperWidth||210)+'" style="width:100%"></div><div><label for="scorePaperHeight">Custom height (mm)</label><input type="number" id="scorePaperHeight" min="50" max="1000" step="1" value="'+(getDisplayPrefs(s).scorePaperHeight||297)+'" style="width:100%"></div><p class="setting-help" style="grid-column:1/-1">Enter the page width and height in millimeters. The custom dimensions are saved with this song.</p></div>';var slb=Math.round(getDisplayPrefs(s).scoreLabelY||0);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreLabelY">Label height <span id="scoreLabelYVal" style="font-weight:500;color:var(--mut)">'+(slb>0?'+':'')+slb+'</span></label><input type="range" id="scoreLabelY" min="-15" max="80" step="1" value="'+slb+'" style="width:100%;min-height:32px"><p class="setting-help">Moves section labels such as Chorus up or down.</p></div>';var sly=Math.round(getDisplayPrefs(s).scoreLyricY||0);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreLyricY">Lyrics height <span id="scoreLyricYVal" style="font-weight:500;color:var(--mut)">'+(sly>0?'+':'')+sly+'</span></label><input type="range" id="scoreLyricY" min="-20" max="60" step="1" value="'+sly+'" style="width:100%;min-height:32px"><p class="setting-help">Moves the lyrics up or down under the notes.</p></div>';if(tabLayout==="both"){var stg=Math.round(getDisplayPrefs(s).scoreTabGap||0);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreTabGap">Staff \u2194 Tab spacing <span id="scoreTabGapVal" style="font-weight:500;color:var(--mut)">'+(stg>0?'+':'')+stg+'</span></label><input type="range" id="scoreTabGap" min="-80" max="80" step="1" value="'+stg+'" style="width:100%;min-height:32px"><p class="setting-help">Distance between the notation staff and the tab staff they are joined to, like a grand staff. Rows grow or shrink to match.</p></div>';}if(tabLayout!=="score"){var stz=Math.round((getDisplayPrefs(s).scoreTabSize||1)*100);h+='<div class="setting-field" style="grid-column:1/-1"><label for="scoreTabSize">Tab number size <span id="scoreTabSizeVal" style="font-weight:500;color:var(--mut)">'+stz+'%</span></label><input type="range" id="scoreTabSize" min="60" max="200" step="5" value="'+stz+'" style="width:100%;min-height:32px"></div>';}h+='</div></div></div></div>';h+='<div class="setting-field sz-switchrow" style="grid-column:1/-1"><div class="sz-switch-label"><label id="scoreNamesLbl">Show note names</label><p class="setting-help">Writes the note letter (C, D, E\u2026) inside each notehead.</p></div><button type="button" id="scoreNamesSwitch" class="sz-switch'+(getDisplayPrefs(s).noteNames?' on':'')+'" role="switch" aria-labelledby="scoreNamesLbl" aria-checked="'+(getDisplayPrefs(s).noteNames?'true':'false')+'"><span class="sz-track"><span></span></span></button></div>';var scoreOct=String(getDisplayPrefs(s).scoreOctave||"0");h+='<div class="setting-field" style="grid-column:1/-1"><label id="scoreOctaveLbl">Score octave</label><div class="chord-style-switch" id="scoreOctaveSwitch" role="group" aria-labelledby="scoreOctaveLbl"><button type="button" data-score-octave="-12" class="'+(scoreOct==="-12"?'active':'')+'" aria-pressed="'+(scoreOct==="-12"?'true':'false')+'">Lower</button><button type="button" data-score-octave="0" class="'+(scoreOct==="0"?'active':'')+'" aria-pressed="'+(scoreOct==="0"?'true':'false')+'">Standard</button><button type="button" data-score-octave="12" class="'+(scoreOct==="12"?'active':'')+'" aria-pressed="'+(scoreOct==="12"?'true':'false')+'">Higher</button></div><p class="setting-help">Moves the written score up or down one octave. This does not change the backing MP3.</p></div>';}
     if(vCur==="chord")h+='<div class="setting-field" style="grid-column:1/-1"><label>Chord view</label><div class="chord-style-switch" role="group" aria-label="Chord view"><button type="button" id="chordViewSimple" class="'+(effChordView(s)==="simple"?"active":"")+'" aria-pressed="'+(effChordView(s)==="simple"?'true':'false')+'">Simple</button><button type="button" id="chordViewStandard" class="'+(effChordView(s)==="standard"?"active":"")+'" aria-pressed="'+(effChordView(s)==="standard"?'true':'false')+'">Standard</button></div></div>';
-    if(vCur==="chord"&&s.hasAlt){var av=altOn(s);h+='<div class="setting-field" style="grid-column:1/-1"><label>Chord version</label><div class="chord-style-switch" role="group" aria-label="Chord version"><button type="button" id="chordVerOrig" class="'+(!av?"active":"")+'" aria-pressed="'+(!av?'true':'false')+'">Original</button><button type="button" id="chordVerAlt" class="'+(av?"active":"")+'" aria-pressed="'+(av?'true':'false')+'">Alternate</button></div></div>';}
+    if(vCur==="chord"&&s.hasAlt){var av=altOn(s);h+='<div class="setting-field" style="grid-column:1/-1"><label>Chord version</label><div class="chord-style-switch" role="group" aria-label="Chord version"><button type="button" id="chordVerOrig" class="'+(!av?"active":"")+'" aria-pressed="'+(!av?'true':'false')+'">Original</button><button type="button" id="chordVerAlt" class="'+(av?"active":"")+'" aria-pressed="'+(av?'true':'false')+'">Alternate</button></div></div>'; }
     if(vCur==="chord")h+='<div class="setting-field"><label>Chord detail</label><div class="chord-style-switch" role="group" aria-label="Chord view detail"><button type="button" id="chordStyleStandard" class="'+(effChordStyle(s)==="standard"?"active":"")+'" aria-pressed="'+(effChordStyle(s)==="standard"?'true':'false')+'">Standard</button><button type="button" id="chordStyleDetailed" class="'+(effChordStyle(s)==="detailed"?"active":"")+'" aria-pressed="'+(effChordStyle(s)==="detailed"?'true':'false')+'">Detailed</button></div></div>';
     if(vCur==="chord")h+='<div class="setting-field"><label for="pl">Measures per row</label><select id="pl"><option value="auto"'+(shownBars==="auto"?' selected':'')+'>Auto</option><option value="line"'+(shownBars==="line"?' selected':'')+'>As written</option>'+[1,2,3,4,5,6,8].map(function(k){return '<option'+(k===shownBars?' selected':'')+'>'+k+'</option>'}).join('')+'</select></div>';
     if(vCur==="standard"){var lo=!!prefs.lyricsOnly;h+='<div class="setting-field" style="grid-column:1/-1"><label>Show</label><div class="chord-style-switch" role="group" aria-label="Lyrics view content"><button type="button" id="showLyricsChords" class="'+(!lo?"active":"")+'" aria-pressed="'+(!lo?'true':'false')+'">Lyrics + chords</button><button type="button" id="showLyricsOnly" class="'+(lo?"active":"")+'" aria-pressed="'+(lo?'true':'false')+'">Lyrics only</button></div></div>';}
@@ -5261,6 +5286,7 @@ window.__sliderFloat=function(el){if(!el)return;el.addEventListener("pointerdown
   var sto=document.getElementById("scoreTabOctave");if(sto){sto.querySelectorAll("button[data-tab-octave]").forEach(function(b){b.onclick=function(){var v=String(b.getAttribute("data-tab-octave"));getDisplayPrefs(s).scoreTabOctave=v;SW.setTabOctave(+v);saveDisplayPrefs();sto.querySelectorAll("button[data-tab-octave]").forEach(function(o){var on=o===b;o.classList.toggle("active",on);o.setAttribute("aria-pressed",on?"true":"false")})}})}
   var ssp0=document.getElementById("scoreSpacing");if(ssp0){ssp0.oninput=function(){var v=(+this.value)/100,lb=document.getElementById("scoreSpacingVal");if(lb)lb.textContent=this.value+"%";getDisplayPrefs(s).scoreSpacing=v;SW.setSpacing(v)};ssp0.onchange=function(){saveDisplayPrefs()};window.__sliderFloat(ssp0)}
   var sacc=document.getElementById("scoreSizingAcc");if(sacc){var sh0=sacc.querySelector(".sz-head");if(sh0)sh0.onclick=function(){window.__szOpen=!window.__szOpen;sacc.classList.toggle("open",!!window.__szOpen);sh0.setAttribute("aria-expanded",window.__szOpen?"true":"false")}}
+  var scoreOctSwitch=document.getElementById("scoreOctaveSwitch");if(scoreOctSwitch){scoreOctSwitch.querySelectorAll("button[data-score-octave]").forEach(function(b){b.onclick=function(){getDisplayPrefs(s).scoreOctave=b.getAttribute("data-score-octave");saveDisplayPrefs();loaded=null;draw()}})}
   var snsw=document.getElementById("scoreNamesSwitch");if(snsw){snsw.onclick=function(){var on=!getDisplayPrefs(s).noteNames;getDisplayPrefs(s).noteNames=on;snsw.classList.toggle("on",on);snsw.setAttribute("aria-checked",on?"true":"false");SW.setNames(on);saveDisplayPrefs()}}
   var stg0=document.getElementById("scoreTabGap");if(stg0){stg0.oninput=function(){var v=+this.value,lb=document.getElementById("scoreTabGapVal");if(lb)lb.textContent=(v>0?"+":"")+v;getDisplayPrefs(s).scoreTabGap=v;SW.setTabGap(v)};stg0.onchange=function(){saveDisplayPrefs()};window.__sliderFloat(stg0)}
   var stz0=document.getElementById("scoreTabSize");if(stz0){stz0.oninput=function(){var v=(+this.value)/100,lb=document.getElementById("scoreTabSizeVal");if(lb)lb.textContent=this.value+"%";getDisplayPrefs(s).scoreTabSize=v;SW.setTabSize(v)};stz0.onchange=function(){saveDisplayPrefs()};window.__sliderFloat(stz0)}
@@ -5276,6 +5302,7 @@ window.__sliderFloat=function(el){if(!el)return;el.addEventListener("pointerdown
   var cv1=document.getElementById("chordViewStandard");if(cv1)cv1.onclick=function(){getDisplayPrefs(s).chordView="standard";saveDisplayPrefs();draw()};
   var cs0=document.getElementById("chordStyleStandard");if(cs0)cs0.onclick=function(){setChordStyle(s,"standard");draw()};
   var cs1=document.getElementById("chordStyleDetailed");if(cs1)cs1.onclick=function(){setChordStyle(s,"detailed");draw()};
+  var scoreInst=document.getElementById("scoreInstrumentSelect");if(scoreInst)scoreInst.onchange=function(){getDisplayPrefs(s).scoreInstrument=this.value;saveDisplayPrefs();loaded=null;draw()};
   var backBtn=document.getElementById("back");if(backBtn)backBtn.onclick=function(){view="list";draw()};
   var tog=document.getElementById("tog");if(tog)tog.onclick=function(){if(!canEdit())return;if(mode==="view"){editAlt="";editScoreTab=scoreViewOn(s);editSnapshot=JSON.parse(JSON.stringify(s));mode="edit";if(s.viewMode==="standard"&&!songHasStandard(s)&&songHasChord(s))s.viewMode="chord";else if(s.viewMode!=="standard"&&!songHasChord(s)&&songHasStandard(s))s.viewMode="standard";}else{mode="view";editSnapshot=null;editScoreTab=false;}draw()};
   function setKey(r,m){var prefs=getDisplayPrefs(s);prefs.key=r+(m?"m":"");saveDisplayPrefs();draw()}
@@ -5913,7 +5940,7 @@ window.addEventListener("popstate",function(e){
     if(now-lastHomeBack<2000){history.back();return}
     lastHomeBack=now;
     history.pushState({chordbook:current},"");
-    toast("Press back again to close REACH-OUT.",1800);
+    toast("Press back again to close JC’s Backing Track.",1800);
     return;
   }
   if(!target)return;
@@ -6066,7 +6093,7 @@ if("serviceWorker" in navigator)window.addEventListener("load",function(){naviga
 <input type="file" id="sw_imp" accept=".json,.xml,.musicxml,.mxl,.mid,.midi" hidden>
 </div>
 </div></div>
-<script>/* Score editor (notation), built into REACH-OUT */
+<script>/* Score editor (notation), built into JC’s Backing Track */
 (function(){
 
 
@@ -7008,6 +7035,14 @@ window.SW={onChange:null,onBar:null,onEnd:null,isPlaying:()=>playing,
   finally{S=sv;cl=scl}}};
 render();panel();
 
+/* MP3 follow: measure order as performed, one-measure highlight, and tap lookup */
+SW.sequence=function(){if(!S||!S.L||!S.L[0].length)return[];const R=mbars(),at=[],out=[];R.forEach((r,m)=>{for(let k=r[0];k<=r[1];k++)at[k]=m});
+ let last=-1;order(0).forEach(i=>{const m=at[i];if(last<0||m!==at[last]||i<=last){let b=0;for(let k=R[m][0];k<=R[m][1];k++)b+=len(S.L[0][k]);out.push({m,beats:b})}last=i});return out};
+SW.markMeasure=function(n){$('host').querySelectorAll('.sw-now').forEach(x=>x.remove());if(!sys||n==null)return null;
+ for(let si=0;si<sys.length;si++){const q=sys[si].ms.find(x=>x.m===n);if(!q)continue;const sv=$('host').querySelector('svg[data-p="'+pgOf(si)[0]+'"]'),g=sv&&sv.querySelector(':scope > g');if(!g)return null;
+  g.insertAdjacentHTML('afterbegin','<g class="sw-now" pointer-events="none"><rect x="'+q.xs+'" y="'+(yTopOf(si)-18)+'" width="'+(q.xe-q.xs)+'" height="76" rx="4" fill="#f2b01e" opacity=".14"/></g>');return g.firstChild}
+ return null};
+SW.measureAt=msLoc;
 })();
 </script>
 <script>/* Score <-> chart bridge */
@@ -7094,8 +7129,8 @@ window.addEventListener('resize',scheduleScoreRefit);
 window.addEventListener('orientationchange',scheduleScoreRefit);
 if(window.visualViewport)window.visualViewport.addEventListener('resize',scheduleScoreRefit);
 /* The score is editable only on the Music Score tab of Edit song (original key). Everywhere else it is read-only. */
-function lk(s){var ed=scoreTabOn(s);return s.id+':'+(ed?0:displayTranspose(s))+':'+(ed?'e':'v')}
-function ensure(s){var ed=scoreTabOn(s),k=lk(s);if(loaded===k)return;loaded=k;loadedId=s.id;try{SW.setTabMode(ed?'score':(getDisplayPrefs(s).scoreLayout||'score'),true);SW.setTabOctave(ed?0:+(getDisplayPrefs(s).scoreTabOctave||0),true);SW.setPaper(getDisplayPrefs(s).scorePaper||'a4',true,getDisplayPrefs(s).scorePaperWidth||210,getDisplayPrefs(s).scorePaperHeight||297);SW.setScale(getDisplayPrefs(s).scoreSize||defScoreSize(),true);SW.setSpacing(getDisplayPrefs(s).scoreSpacing||1,true);SW.setRowGap(getDisplayPrefs(s).scoreRowGap||1,true);SW.setTabGap(getDisplayPrefs(s).scoreTabGap||0,true);SW.setTabSize(getDisplayPrefs(s).scoreTabSize||1,true);SW.setLabelY(getDisplayPrefs(s).scoreLabelY||0,true);SW.setLyricY(getDisplayPrefs(s).scoreLyricY||0,true);SW.setNames(!!getDisplayPrefs(s).noteNames,true)}catch(e){}SW.load(Object.assign({},s.score,{title:s.title||s.score.title||'',composer:s.artist||s.score.composer||''}),!ed,ed?0:displayTranspose(s))}
+function lk(s){var ed=scoreTabOn(s);return s.id+':'+(ed?0:displayTranspose(s)+instrumentTranspose(s)+(+((getDisplayPrefs(s).scoreOctave)||0)))+':'+(ed?'e':'v')}
+function ensure(s){var ed=scoreTabOn(s),k=lk(s);if(loaded===k)return;loaded=k;loadedId=s.id;try{SW.setTabMode(ed?'score':(getDisplayPrefs(s).scoreLayout||'score'),true);SW.setTabOctave(ed?0:+(getDisplayPrefs(s).scoreTabOctave||0),true);SW.setPaper(getDisplayPrefs(s).scorePaper||'a4',true,getDisplayPrefs(s).scorePaperWidth||210,getDisplayPrefs(s).scorePaperHeight||297);SW.setScale(getDisplayPrefs(s).scoreSize||defScoreSize(),true);SW.setSpacing(getDisplayPrefs(s).scoreSpacing||1,true);SW.setRowGap(getDisplayPrefs(s).scoreRowGap||1,true);SW.setTabGap(getDisplayPrefs(s).scoreTabGap||0,true);SW.setTabSize(getDisplayPrefs(s).scoreTabSize||1,true);SW.setLabelY(getDisplayPrefs(s).scoreLabelY||0,true);SW.setLyricY(getDisplayPrefs(s).scoreLyricY||0,true);SW.setNames(!!getDisplayPrefs(s).noteNames,true)}catch(e){}SW.load(Object.assign({},s.score,{title:s.title||s.score.title||'',composer:s.artist||s.score.composer||''}),!ed,ed?0:displayTranspose(s)+instrumentTranspose(s)+(+((getDisplayPrefs(s).scoreOctave)||0)))}
 SW.onChange=function(S){var s=songs.filter(function(x){return x.id===loadedId})[0];if(!s)return;var g=gen(S);
   if(S.title)s.title=S.title;if(S.composer!=null)s.artist=S.composer;
   s.key=normKey(g.key);s.chart=g.chart;s.standardText=g.std;s.tempo=String(S.tempo);s.ts=S.ts;s.score=S;save()};
@@ -7175,6 +7210,9 @@ try{draw()}catch(e){}
 body.pb-on #sa{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 #sa select{width:auto}
 #sa{right:60px}
+#saMenu{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
+#saMenu .setting-section-title{flex:1 0 100%}
+#saMenu select{width:auto}
 #sa audio{flex:1 1 220px;height:40px;min-width:0}
 body.sa-on #app{padding-bottom:230px}
 </style>
@@ -7186,12 +7224,20 @@ body.sa-on #app{padding-bottom:230px}
 <span id="saKey" role="status" hidden></span>
 <select id="saRate" aria-label="Playback speed" hidden><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select>
 <button type="button" id="saLoop" aria-pressed="false" hidden>Loop off</button>
-<button type="button" id="saDel" hidden>Remove</button>
+<button type="button" id="saDel" hidden>Remove MP3</button>
 </div>
 <script id="song-audio">
 (function(){
 var autoId=null,carry=false,fading=false,timer=0,level=1,auto=true,original=null,applied=0,seen=null,job=0,busy=false,cache={},resume=false;
-var $=function(i){return document.getElementById(i)},box=$("sa"),au=$("saPlayer"),shown=null,url="",dbp;
+var refs={},$=function(i){return document.getElementById(i)||refs[i]},box=document.getElementById("sa"),au=$("saPlayer"),shown=null,url="",dbp;
+/* The audio buttons live inside the song's 3-dot panel; only the player stays on screen. */
+var menu=document.createElement("div");menu.id="saMenu";
+menu.innerHTML='<div class="setting-section-title">Audio</div>';
+["saRate","saLoop","saAdd","saAuto","saDel"].forEach(function(i){refs[i]=$(i);menu.appendChild(refs[i])});
+function placeMenu(){var p=document.querySelector("#settingsCollapse .setting-panel");if(p&&menu.parentNode!==p)p.appendChild(menu)}
+new MutationObserver(placeMenu).observe(document.getElementById("app"),{childList:true,subtree:true});
+placeMenu();
+function showBar(){var on=!!shown&&!!original;box.style.display=on?"flex":"none";document.body.classList.toggle("sa-on",on)}
 function db(){return dbp||(dbp=new Promise(function(ok,no){var r=indexedDB.open("sheet-audio",1);r.onupgradeneeded=function(){r.result.createObjectStore("a")};r.onsuccess=function(){ok(r.result)};r.onerror=function(){dbp=null;no(r.error)}}))}
 function run(mode,fn){return db().then(function(d){return new Promise(function(ok,no){var t=d.transaction("a",mode),q=fn(t.objectStore("a"));t.oncomplete=function(){ok(q.result)};t.onerror=t.onabort=function(){no(t.error)}})})}
 function fail(){alert("Couldn't save or open the audio on this device. Free up some space and try again.")}
@@ -7251,7 +7297,7 @@ function set(blob){
   au.pause();if(url)URL.revokeObjectURL(url);url=blob?URL.createObjectURL(blob):"";
   if(blob){au.src=url;au.playbackRate=+$("saRate").value}else au.removeAttribute("src");
   au.hidden=$("saRate").hidden=$("saLoop").hidden=$("saDel").hidden=!blob;
-  $("saAdd").textContent=blob?"Replace":"Add MP3";
+  $("saAdd").textContent=blob?"Replace MP3":"Add MP3";showBar();
 }
 function swap(blob,st){
   var t=au.currentTime||0;
@@ -7259,7 +7305,7 @@ function swap(blob,st){
   au.src=url;au.playbackRate=+$("saRate").value;
   au.addEventListener("loadedmetadata",function(){au.currentTime=t;if(resume){resume=false;start()}},{once:true});
   au.hidden=false;applied=st;
-  $("saKey").hidden=!st;$("saKey").textContent="Audio "+(st>0?"+":"")+st;
+  $("saKey").hidden=true;
 }
 /* Follow the key on screen. Waits for two matching checks so quick repeated taps are processed once. */
 function follow(){
@@ -7360,7 +7406,7 @@ function tick(){
   if(id===shown){if(!fading)follow();return}
   var playing=!au.paused&&!au.ended;
   carry=!!id&&(carry||playing||resume||autoId===id);autoId=null;shown=id;
-  box.style.display=id?"flex":"none";document.body.classList.toggle("sa-on",!!id);
+  showBar();
   if(fading)return;
   if(!playing){load();return}
   fading=true;level=au.volume;
@@ -7395,12 +7441,220 @@ $("saFile").onchange=function(){var f=this.files[0],id=shown;this.value="";if(!f
 $("saRate").onchange=function(){au.playbackRate=+this.value};
 $("saLoop").onclick=function(){au.loop=!au.loop;this.textContent=au.loop?"Loop on":"Loop off";this.setAttribute("aria-pressed",au.loop)};
 var armed;
-$("saDel").onclick=function(){var b=this,id=shown;if(!armed){b.textContent="Tap again to remove";armed=setTimeout(function(){armed=0;b.textContent="Remove"},3000);return}
-  clearTimeout(armed);armed=0;b.textContent="Remove";var mark=getVer(id),shared=canEdit()||canDel();
+$("saDel").onclick=function(){var b=this,id=shown;if(!armed){b.textContent="Tap again to remove";armed=setTimeout(function(){armed=0;b.textContent="Remove MP3"},3000);return}
+  clearTimeout(armed);armed=0;b.textContent="Remove MP3";var mark=getVer(id),shared=canEdit()||canDel();
   if(shared&&!online()&&mark&&mark.indexOf("new")!==0){toast("Connect to the internet to remove this audio.",4000);return}
   Promise.resolve(queue[id]).then(function(){return shared&&online()?api("/audio/delete",{song:id}):0}).then(function(){
     return run("readwrite",function(s){return s.delete(id)});
   }).then(function(){setVer(id,null);if(shown===id)set(null)}).catch(function(e){toast("Couldn't remove: "+(e&&e.message||e),4000)})};
+})();
+</script>
+<style id="audio-sync-style">
+#saSync{flex:1 0 100%;display:none;flex-direction:column;gap:8px;font-size:14px}
+#saSync.open{display:flex}
+#saSync p{margin:0}
+#saMarks{max-height:30vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.sa-mark{display:flex;gap:6px;align-items:center}
+.sa-mark span{flex:1}
+#saSync .sa-mark input{width:84px;margin:0;padding:4px 6px;text-align:right}
+.sa-mark button{padding:4px 10px}
+#cc .bar.sa-now{background:rgba(242,176,30,.3);box-shadow:inset 0 0 0 2px #f2b01e;border-radius:4px}
+body.sa-timing #cc .bar,body.sa-timing #sw_host svg{cursor:pointer!important}
+body.sa-timing #app{padding-bottom:75vh}
+</style>
+<script id="audio-sync">
+(function(){
+var box=document.getElementById("sa"),au=document.getElementById("saPlayer");
+var btn=document.createElement("button");btn.type="button";btn.textContent="Set timing";btn.setAttribute("aria-expanded","false");
+var panel=document.createElement("div");panel.id="saSync";
+panel.innerHTML='<p>Play the song and tap measures on the sheet as they begin. Add a few timing marks across the song; the app calculates the local BPM between each pair and estimates the unmarked measures. The first and last marked intervals are also used to estimate measures before the first mark and after the last mark.</p><div id="saMarks"></div><div class="sa-mark"><span></span><button type="button" id="saClear">Clear all</button></div>';
+box.appendChild(btn);box.appendChild(panel);
+var list=panel.querySelector("#saMarks"),timing=false,forSong=null,drawn="",lastKey="",armed=0;
+
+function onSong(){return view==="song"&&mode==="view"&&!isCreatingSong&&!toolsPage?song():null}
+function inScore(){return !!(window.SW&&document.querySelector("#swSlot #sw_host svg"))}
+/* Measures in the order they are played, repeats included. */
+function sequence(){
+  if(inScore())return SW.sequence();
+  var bars=pbBars(),n=bars.length,out=[],i=0,keep=pbTaken;pbTaken={};
+  while(n&&out.length<2000){out.push({m:i,beats:pbBeatsOf(bars[i])});var x=pbNextBar(i,n);if(x<=i&&!pbTaken[i])break;i=x}
+  pbTaken=keep;return out;
+}
+function tempo(s){var v=parseFloat(pbTempoMap()[s.id])||parseFloat(s.tempo);return v>=30&&v<=300?v:100}
+function stepOf(q,mark){var c=0;for(var k=0;k<q.length;k++)if(q[k].m===mark.m&&c++===mark.n)return k;return -1}
+function marks(s,q){return(s.audioSync||[]).map(function(a){return{m:a.m,n:a.n,t:a.t,k:stepOf(q,a)}}).filter(function(a){return a.k>=0}).sort(function(a,b){return a.t-b.t})}
+/* Estimate unmarked measures from locally measured BPM between timing marks.
+   With 2+ marks, each interval gets its own BPM; the first/last interval is
+   extrapolated before the first/after the last mark. A single mark falls back
+   to the song/practice BPM. */
+function stepAt(s,q,a,t){
+  if(!a.length)return -1;
+  var beat=[0];q.forEach(function(x){beat.push(beat[beat.length-1]+x.beats)});
+  var i=-1;while(i+1<a.length&&a[i+1].t<=t+.001)i++;
+  var p,n,b,bpm;
+  if(a.length===1){
+    p=a[0];if(t<p.t)return -1;
+    b=beat[p.k]+(t-p.t)*tempo(s)/60;
+  }else if(i<0){
+    p=a[0];n=a[1];
+    bpm=(beat[n.k]-beat[p.k])*60/(n.t-p.t);
+    if(!(bpm>0&&isFinite(bpm)))return -1;
+    b=beat[p.k]+(t-p.t)*bpm/60;
+  }else if(i<a.length-1){
+    p=a[i];n=a[i+1];
+    b=beat[p.k]+(beat[n.k]-beat[p.k])*(t-p.t)/(n.t-p.t);
+  }else{
+    p=a[a.length-2];n=a[a.length-1];
+    bpm=(beat[n.k]-beat[p.k])*60/(n.t-p.t);
+    if(!(bpm>0&&isFinite(bpm)))return -1;
+    p=n;b=beat[p.k]+(t-p.t)*bpm/60;
+  }
+  if(b<0)return -1;
+  for(var k=0;k<q.length;k++)if(b<beat[k+1])return k;
+  return -1;
+}
+function fmtTime(t){var m=Math.floor(t/60),x=(t-m*60).toFixed(1);return m+":"+(x<10?"0":"")+x}
+function readTime(v){var m=/^\s*(?:(\d+):)?(\d+(?:\.\d+)?)\s*$/.exec(v);return m?(+m[1]||0)*60+ +m[2]:null}
+function store(s,a){s.audioSync=a.sort(function(x,y){return x.t-y.t}).map(function(x){return{m:x.m,n:x.n,t:x.t}});save();drawn="";renderList()}
+/* Put a mark in, dropping any that would make the song run backwards. */
+function put(s,q,mark){
+  var old=marks(s,q),kept=old.filter(function(x){return x.k!==mark.k&&(x.k<mark.k?x.t<mark.t:x.t>mark.t)});
+  var lost=old.filter(function(x){return x.k!==mark.k}).length-kept.length;
+  kept.push(mark);store(s,kept);
+  toast("Measure "+(mark.m+1)+" at "+fmtTime(mark.t)+(lost?". Removed "+lost+" mark"+(lost>1?"s":"")+" that clashed with it.":""),2500);
+}
+function tapped(m){
+  var s=onSong();if(!s)return;
+  var q=sequence(),a=marks(s,q),t=Math.round(Math.max(0,au.currentTime-(au.paused?0:.15*au.playbackRate))*10)/10;
+  var near=a.filter(function(x){return x.m===m&&Math.abs(x.t-t)<5})[0],k=near?near.k:-1;
+  if(k<0){
+    var lo=-1,hi=q.length,all=[];a.forEach(function(x){if(x.t<t)lo=Math.max(lo,x.k);else hi=Math.min(hi,x.k)});
+    q.forEach(function(x,j){if(x.m===m)all.push(j)});
+    k=all.filter(function(j){return j>lo&&j<hi})[0];
+    if(k===undefined){var est=Math.max(0,stepAt(s,q,a,t));k=all.sort(function(x,y){return Math.abs(x-est)-Math.abs(y-est)})[0]}
+  }
+  if(k===undefined)return;
+  put(s,q,{m:m,n:q.slice(0,k).filter(function(x){return x.m===m}).length,t:t,k:k});
+}
+function renderList(){
+  var s=onSong();if(!s||!timing)return;
+  var q=sequence(),a=marks(s,q),sig=JSON.stringify([s.id,a]);if(sig===drawn)return;drawn=sig;list.textContent="";
+  if(!a.length){list.textContent="No measures marked yet.";return}
+  a.forEach(function(x){
+    var row=document.createElement("div");row.className="sa-mark";
+    row.innerHTML='<span></span><input inputmode="decimal"><button type="button">\u00d7</button>';
+    row.firstChild.textContent="Measure "+(x.m+1)+(x.n?" (time "+(x.n+1)+")":"");
+    var inp=row.children[1],del=row.children[2];inp.value=fmtTime(x.t);
+    inp.setAttribute("aria-label","Start time of measure "+(x.m+1));del.setAttribute("aria-label","Remove mark for measure "+(x.m+1));
+    inp.onchange=function(){var t=readTime(inp.value);if(t===null){inp.value=fmtTime(x.t);toast("Type a time like 0:25.5",2500);return}put(s,q,{m:x.m,n:x.n,t:t,k:x.k})};
+    del.onclick=function(){store(s,marks(s,q).filter(function(y){return y.k!==x.k}))};
+    list.appendChild(row);
+  });
+}
+function setTiming(on){
+  timing=on;drawn="";panel.classList.toggle("open",on);document.body.classList.toggle("sa-timing",on);
+  btn.textContent=on?"Done":"Set timing";btn.setAttribute("aria-expanded",on);renderList();
+}
+btn.onclick=function(){setTiming(!timing)};
+panel.querySelector("#saClear").onclick=function(){
+  var b=this,s=onSong();if(!s)return;
+  if(!armed){b.textContent="Tap again to clear";armed=setTimeout(function(){armed=0;b.textContent="Clear all"},3000);return}
+  clearTimeout(armed);armed=0;b.textContent="Clear all";store(s,[]);
+};
+document.addEventListener("click",function(e){
+  if(!timing||!onSong())return;
+  var bar=e.target.closest("#cc .bar"),m=null;
+  if(bar)m=Array.prototype.indexOf.call(pbBars(),bar);
+  else if(inScore()&&e.target.closest("#sw_host"))m=SW.measureAt(e);
+  if(m===null||m<0)return;
+  e.preventDefault();e.stopPropagation();tapped(m);
+},true);
+
+function clear(){
+  document.querySelectorAll("#cc .sa-now").forEach(function(x){x.classList.remove("sa-now")});
+  if(document.querySelector(".sw-now"))SW.markMeasure(null);
+  lastKey="";
+}
+function reveal(el,score){
+  if(!el||!el.getBoundingClientRect)return;
+  /* Follow the active measure after playback advances. In Score View this
+     deliberately centers every active measure, including the first system.
+     Defer one frame so a newly selected score page has finished displaying. */
+  var run=function(){
+    if(!el||!el.isConnected)return;
+    var r=el.getBoundingClientRect(),vh=window.innerHeight||document.documentElement.clientHeight;
+    if(score&&perfMode){
+      var targetY=vh*.50;
+      var delta=(r.top+r.height/2)-targetY;
+      if(Math.abs(delta)>18){
+        var current=window.scrollY||window.pageYOffset||0;
+        try{window.scrollTo({top:Math.max(0,current+delta),left:0,behavior:"smooth"})}
+        catch(e){try{el.scrollIntoView({block:"center",inline:"nearest",behavior:"smooth"})}catch(x){}}
+      }
+      return;
+    }
+    var top=72,bottom=vh-24;
+    if(r.top<top||r.bottom>bottom){
+      try{el.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"})}
+      catch(e){try{el.scrollIntoView(true)}catch(x){}}
+    }
+  };
+  if(score&&perfMode)requestAnimationFrame(run);else run();
+}
+function tick(){
+  var s=onSong(),id=s?s.id:null;
+  if(id!==forSong){forSong=id;setTiming(false);clear()}
+  if(!s||!s.audioSync||!s.audioSync.length||!au.getAttribute("src")||(au.paused&&!au.currentTime)){clear();return}
+  var q=sequence(),k=stepAt(s,q,marks(s,q),au.currentTime);
+  if(k<0){clear();return}
+  var m=q[k].m,score=inScore(),el=null;
+  var key=(score?"s":"c")+m;
+  if(key===lastKey){
+    el=score?document.querySelector(".sw-now"):pbBars()[m];
+    if(el&&(score||el.classList.contains("sa-now")))return;
+  }
+  var moved=key!==lastKey;clear();
+  if(score){
+    el=SW.markMeasure(m);
+    /* In distraction-free View Mode, switch to the score page containing
+       the active measure before trying to scroll it into view. */
+    if(el&&perfMode){
+      var svg=el.closest("svg"),pages=perfPages(),pageIndex=pages.indexOf(svg);
+      if(pageIndex>=0&&pageIndex!==perfPage){
+        perfPage=pageIndex;
+        perfApply();
+        el=document.querySelector(".sw-now")||el;
+      }
+    }
+  }else{
+    el=pbBars()[m];
+    if(el)el.classList.add("sa-now");
+  }
+  lastKey=key;
+  if(el&&moved&&!au.paused)reveal(el,score);
+}
+setInterval(tick,100);
+})();
+</script>
+
+<script id="perf-mp3-minimal">
+(function(){
+  var audio=document.getElementById('saPlayer');
+  if(!audio)return;
+  var bar=document.createElement('div');bar.id='perfMp3';bar.hidden=true;bar.setAttribute('aria-label','MP3 playback controls');
+  var play=document.createElement('button');play.type='button';play.id='perfMp3Play';play.setAttribute('aria-label','Play MP3');
+  var range=document.createElement('input');range.type='range';range.id='perfMp3Progress';range.min='0';range.max='1000';range.value='0';range.setAttribute('aria-label','MP3 playback position');
+  var playSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+  var pauseSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+  play.innerHTML=playSvg;bar.appendChild(play);bar.appendChild(range);document.body.appendChild(bar);
+  function active(){return document.documentElement.classList.contains('perf-view')&&!!audio.getAttribute('src')&&!audio.hidden}
+  function paint(){var d=audio.duration||0,t=audio.currentTime||0,p=d?Math.max(0,Math.min(100,t/d*100)):0;range.value=String(Math.round(p*10));range.style.background='linear-gradient(to right,var(--acc) 0%,var(--acc) '+p+'%,var(--line-strong) '+p+'%,var(--line-strong) 100%)';play.innerHTML=audio.paused?playSvg:pauseSvg;play.setAttribute('aria-label',audio.paused?'Play MP3':'Pause MP3');bar.hidden=!active()}
+  play.addEventListener('click',function(){if(audio.paused){var promise=audio.play();if(promise&&promise.catch)promise.catch(function(){})}else audio.pause();paint()});
+  range.addEventListener('input',function(){var d=audio.duration||0;if(d)audio.currentTime=d*(Number(range.value)/1000);paint()});
+  ['play','pause','timeupdate','durationchange','loadedmetadata','emptied','ended','seeked'].forEach(function(ev){audio.addEventListener(ev,paint)});
+  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(paint).observe(audio,{attributes:true,attributeFilter:['src','hidden']});
+  setInterval(paint,500);paint();
 })();
 </script>
 </body>
