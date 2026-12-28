@@ -16,5 +16,8 @@
 ## Offline behavior
 Open the app once while online so the browser can cache the app shell. The service worker makes the app interface available on later launches without a connection. Cloud sign-in, synchronization, and other server/API operations still require internet. Song data and audio that the app already stores in browser local storage / IndexedDB remain on that device; browser storage can still be cleared by the user or operating system. Use the app’s backup/export feature for a separate backup.
 
+## Automatic next-song preparation
+When Auto-play is enabled, the app checks the next song in the current list as the playing song approaches its final 40 seconds. If that next playable song needs pitch transposition, the app prepares the transposed MP3 in the background. This does not pause or alter the current song. The prepared audio is reused when the next song starts. Preparation depends on the next song's MP3 being available locally or downloadable from the connected audio store.
+
 ## Updating
-When changing the app, increment the cache name in `sw.js` (for example, `jcbt-shell-v2`) so devices fetch the new app shell.
+This release uses `jcbt-shell-v2` so installed devices replace the previous cached app shell and load the updated version.

@@ -7228,7 +7228,7 @@ body.sa-on #app{padding-bottom:230px}
 </div>
 <script id="song-audio">
 (function(){
-var autoId=null,carry=false,fading=false,timer=0,level=1,auto=true,original=null,applied=0,seen=null,job=0,busy=false,cache={},resume=false;
+var autoId=null,carry=false,fading=false,timer=0,level=1,auto=true,original=null,applied=0,seen=null,job=0,busy=false,cache={},resume=false,prepared={},preloading=null,lastPreloadAt=0;
 var refs={},$=function(i){return document.getElementById(i)||refs[i]},box=document.getElementById("sa"),au=$("saPlayer"),shown=null,url="",dbp;
 /* The audio buttons live inside the song's 3-dot panel; only the player stays on screen. */
 var menu=document.createElement("div");menu.id="saMenu";
@@ -7290,7 +7290,31 @@ function render(orig,st){
   });
 }
 /* Semitones from the song's own key to the key on screen, taking the shorter way round (-6 to +5). */
-function wanted(){var s=song();return s?((displayTranspose(s)%12)+18)%12-6:0}
+function wanted(s){s=s||song();return s?((displayTranspose(s)%12)+18)%12-6:0}
+/* Prepare the next auto-play song's transposed audio while the current song is
+   still playing. The result is kept in memory and consumed by load() later. */
+function preloadNext(){
+  if(!auto||!shown||!original||au.paused||!isFinite(au.duration)||au.duration-au.currentTime>40)return;
+  if(Date.now()-lastPreloadAt<5000)return;
+  lastPreloadAt=Date.now();
+  var list=navList(),i=list.findIndex(function(x){return x.id===shown});
+  if(i<0)return;
+  function scan(j){
+    var next=list[j];if(!next)return;
+    var st=wanted(next),key=next.id+":"+st;
+    if(prepared[key]||preloading===key)return;
+    getLocal(next.id).then(function(b){return b?b:sync(next.id).then(function(){return getLocal(next.id)})}).then(function(b){
+      if(!auto){preloading=null;return}
+      if(!b){scan(j+1);return}
+      if(!st){preloading=null;return}
+      if(preloading&&preloading!==key)return;
+      preloading=key;
+      return render(b,st).then(function(out){prepared[key]=out;preloading=null});
+    }).catch(function(){scan(j+1)});
+  }
+  if(preloading)return;
+  scan(i+1);
+}
 
 function set(blob){
   original=blob;applied=0;seen=null;job++;busy=false;cache={};resume=false;$("saKey").hidden=true;
@@ -7397,13 +7421,16 @@ function load(){
   }).then(function(b){
     if(shown!==id||fading)return;
     var go=carry;carry=false;if(!b)return;
-    set(b);if(!go)return;
-    if(wanted()){resume=true;seen=wanted();follow()}else start();
+    set(b);
+    var st=wanted(),ready=st&&prepared[id+":"+st];
+    if(ready){cache[st]=ready;delete prepared[id+":"+st]}
+    if(!go)return;
+    if(st){resume=true;seen=st;follow()}else start();
   }).catch(fail);
 }
 function tick(){
   var id=(view==="song"&&mode==="view"&&!isCreatingSong&&!toolsPage&&cur&&!document.documentElement.classList.contains("gated"))?cur:null;
-  if(id===shown){if(!fading)follow();return}
+  if(id===shown){if(!fading){follow();preloadNext()}return}
   var playing=!au.paused&&!au.ended;
   carry=!!id&&(carry||playing||resume||autoId===id);autoId=null;shown=id;
   showBar();
